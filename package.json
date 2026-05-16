@@ -1,0 +1,62 @@
+{
+  "name": "@relay-api/sdk",
+  "version": "0.0.1",
+  "description": "Reliable delivery layer for LLM APIs — auto retry, failover and caching in one line.",
+  "license": "MIT",
+  "author": "Relay <hello@relay.dev>",
+  "homepage": "https://github.com/relay-llm/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relay-llm/sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/relay-llm/sdk/issues"
+  },
+  "keywords": [
+    "llm",
+    "anthropic",
+    "openai",
+    "retry",
+    "failover",
+    "proxy",
+    "relay",
+    "ai",
+    "reliability"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
