@@ -37,10 +37,10 @@ describe("Relay client", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledOnce();
-    const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toBe("https://api.relay.dev/v1/messages");
-    expect((init as RequestInit).method).toBe("POST");
-    expect(((init as RequestInit).headers as Record<string, string>).authorization).toBe(
+    const call = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(call[0]).toBe("https://api.relay.dev/v1/messages");
+    expect(call[1].method).toBe("POST");
+    expect((call[1].headers as Record<string, string>).authorization).toBe(
       "Bearer test",
     );
     expect(reply.content[0]).toEqual({ type: "text", text: "hi" });
